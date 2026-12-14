@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy, in plain words · Claude Pool</title>
+  <meta name="description" content="What Claude Pool keeps, what it sends, and what this website does not do. Chats and sessions stay on your computer; the only outbound traffic is to claude.ai.">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Privacy, in plain words · Claude Pool">
+  <meta property="og:description" content="Chats and sessions stay on your computer. There is no server.">
+  <meta property="og:image" content="assets/og.png">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Claude Pool home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="M3 6h13" stroke="currentColor" stroke-width="2"/>
+        <path d="M16 6a6 6 0 0 1 0 12" stroke="currentColor" stroke-width="2"/>
+        <path d="M16 18H3" stroke="var(--teal)" stroke-width="2"/>
+      </svg>
+      <span class="brand-name">Claude Pool</span>
+    </a>
+    <span class="header-rule" aria-hidden="true"></span>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#handoff">The handoff</a>
+      <a href="privacy.html" aria-current="true">Privacy</a>
+      <a href="index.html#questions">Questions</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--small" href="index.html#download">Download</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 5h14M2 9h14M2 13h14"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="wrap">
+      <a href="index.html#how">How it works <span>01</span></a>
+      <a href="index.html#handoff">The handoff <span>02</span></a>
+      <a href="privacy.html">Privacy <span>03</span></a>
+      <a href="index.html#questions">Questions <span>04</span></a>
+      <a class="btn" href="index.html#download">Download for Linux</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Privacy</p>
+      <h1>Privacy, in plain words.</h1>
+      <p class="lede">What Claude Pool keeps, what it sends, and what this website does not do.</p>
+    </div>
+  </div>
+
+  <div class="wrap privacy-layout">
+    <aside class="privacy-aside">
+      <p class="mono" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)">On this page</p>
+      <nav aria-label="Privacy note sections">
+        <a href="#local">Everything stays local</a>
+        <a href="#stored">What is stored</a>
+        <a href="#leaves">What leaves</a>
+        <a href="#signins">Sign-ins</a>
+        <a href="#website">This website</a>
+      </nav>
+      <p class="meta">Last updated 2026-12</p>
+    </aside>
+
+    <div class="prose">
+      <section id="local">
+        <h2>Everything starts and ends on your computer.</h2>
+        <p>Claude Pool is a desktop application, not a service. It has no account system, no cloud database, and no backend of its own. If this page disappeared tomorrow, the app would keep working exactly as it does now.</p>
+        <p>The app talks to claude.ai using the sessions you sign in with. That is the same destination your browser would talk to. Nothing passes through a Claude Pool server, because there isn’t one.</p>
+      </section>
+
+      <section id="stored">
+        <h2>What is stored, and where.</h2>
+        <p>Everything lives under your user data directory, by default <code>~/.local/share/claude-pool</code>.</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Data</th><th scope="col">File</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Conversations and settings state</td><td><code>claude-pool.db</code></td></tr>
+            <tr><td>Session cookies for each account</td><td><code>secrets.json</code> (mode <code>0600</code>)</td></tr>
+            <tr><td>Rotation, cooldown, and brief settings</td><td><code>settings.json</code></td></tr>
+            <tr><td>Redacted diagnostics</td><td><code>claude-pool.log</code></td></tr>
+            <tr><td>Temporary browser profile</td><td>Deleted after the session is copied</td></tr>
+          </tbody>
+        </table>
+        <p class="callout"><strong>Conversations are local.</strong> They are not synced to another device. Back them up the way you back up any other file, and treat that directory as sensitive: the session file is a credential.</p>
+      </section>
+
+      <section id="leaves">
+        <h2>What leaves your computer.</h2>
+        <p>Your messages and the session cookies needed to authenticate them are sent to <code>claude.ai</code>. That is the only outbound traffic the app creates.</p>
+        <ul>
+          <li>No telemetry, crash reporting, or usage analytics.</li>
+          <li>No update pings or licence checks.</li>
+          <li>No requests to a Claude Pool domain.</li>
+          <li>No third-party assets inside the app.</li>
+        </ul>
+        <p>Because requests go directly to claude.ai, Anthropic receives what it would receive from a browser: your prompts, attachments, model choice, and the account session making the request. Their handling of that data is governed by their policies, not this note.</p>
+      </section>
+
+      <section id="signins">
+        <h2>Sign-ins.</h2>
+        <p>Adding an account opens a real browser window because claude.ai blocks the app’s own login. You sign in there; Claude Pool copies the resulting session into <code>secrets.json</code> and deletes the temporary browser profile.</p>
+        <p>The 28-day cookie date you may see is browser cookie policy, not a session lifetime. If a session expires, sign in again in any browser and the app adopts the new session. Removing an account removes its stored session.</p>
+      </section>
+
+      <section id="website">
+        <h2>This website.</h2>
+        <p>This is a hand-written static site. It has no analytics, no cookies, no tracking pixels, and no newsletter. Fonts are self-hosted, so loading the page makes no third-party requests.</p>
+        <p>The download links point to files served from this site. The app itself is unsigned; check the SHA-256 on the download page before installing.</p>
+      </section>
+
+      <section>
+        <h2>One more time, briefly.</h2>
+        <p>Chats and sessions are files in your home directory. Messages go to claude.ai and nowhere else. There is no server to trust, and no account to delete. If you want to remove everything, delete the app’s data directory and its stored sessions.</p>
+        <p class="mono" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:2em">Claude Pool v0.1.0 · Unofficial · Not affiliated with Anthropic</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="mini-footer">
+  <div class="wrap">
+    <span>Claude Pool · Free · Unofficial</span>
+    <span><a href="index.html">Home</a> · <a href="index.html#questions">Questions</a> · <a href="index.html#download">Download</a></span>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

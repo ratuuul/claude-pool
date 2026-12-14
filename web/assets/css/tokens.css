@@ -1,0 +1,155 @@
+/* ------------------------------------------------------------------ */
+/* Claude Pool — tokens                                                */
+/* Warm paper, graphite instrument, one signal.                         */
+/* ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Spline Sans Mono";
+  src: url("../fonts2/spline-mono-var.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The product's own faces, used only inside the app window. */
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/geist-mono-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --paper: #f5f2ea;
+  --paper-2: #ebe7dc;
+  --card: #fcfaf5;
+  --ink: #101114;
+  --ink-2: #3a3e45;
+  --muted: #5d6269;
+  --faint: #62676f;
+
+  /* Rules */
+  --line: rgba(16, 17, 20, 0.12);
+  --line-strong: rgba(16, 17, 20, 0.24);
+  --line-ink: rgba(16, 17, 20, 0.65);
+
+  /* Signal */
+  --teal: #0c6b5f;
+  --teal-deep: #084c43;
+  --teal-soft: #d9e6e1;
+  --teal-bright: #4fd1bc;
+  --red: #c62f45;
+  --amber: #8a5a00;
+  --green: #0f7345;
+
+  /* Graphite, matched to the app */
+  --graphite: #0f0f10;
+  --graphite-2: #171719;
+  --graphite-3: #1f1f22;
+  --graphite-4: #29292d;
+  --on-graphite: #f7f8fa;
+  --on-graphite-2: #a6abb3;
+  --on-graphite-3: #838891;
+  --graphite-line: rgba(247, 248, 250, 0.09);
+  --graphite-line-strong: rgba(247, 248, 250, 0.18);
+
+  /* App window, copied from frontend/index.html */
+  --app-bg: #0f0f10;
+  --app-surface: #0b0b0c;
+  --app-surface-2: #171719;
+  --app-surface-3: #1f1f22;
+  --app-elevated: #1a1a1c;
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-border-strong: rgba(255, 255, 255, 0.15);
+  --app-text: #f7f8fa;
+  --app-muted: #a6abb3;
+  --app-faint: #838891;
+  --app-accent: #7d9bff;
+  --app-action: #f7f8fa;
+  --app-action-fg: #101114;
+  --app-green: #58c98c;
+  --app-yellow: #e5b65f;
+  --app-red: #ff8292;
+  --app-blue: #7fc4ff;
+  --app-radius-xs: 6px;
+  --app-radius-sm: 9px;
+  --app-radius: 13px;
+  --app-radius-lg: 18px;
+  --app-radius-xl: 22px;
+
+  /* Type */
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Instrument Sans", "Hanken Grotesk", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "Spline Sans Mono", "Geist Mono", ui-monospace, "SF Mono",
+    Menlo, Consolas, monospace;
+  --font-app: "Geist", -apple-system, "Segoe UI", "Helvetica Neue", Arial,
+    sans-serif;
+  --font-app-mono: "Geist Mono", "SF Mono", ui-monospace, Menlo, Consolas,
+    monospace;
+
+  --hero: clamp(3.5rem, 5.4vw, 5.25rem);
+  --h2: clamp(2.5rem, 4.2vw, 3.75rem);
+  --h3: clamp(1.375rem, 1.2vw + 1rem, 1.625rem);
+  --lede: clamp(1.125rem, 0.55vw + 1rem, 1.375rem);
+  --body: clamp(1rem, 0.15vw + 0.96rem, 1.0625rem);
+  --small: 0.875rem;
+  --tiny: 0.75rem;
+
+  /* Space and measure */
+  --wide: 1200px;
+  --bleed: 1240px;
+  --pad: clamp(20px, 4vw, 64px);
+  --gap: 24px;
+  --section: clamp(48px, 4vw, 64px);
+  --section-lg: clamp(56px, 5vw, 80px);
+  --prose: 66ch;
+  --faq: 680px;
+
+  /* Geometry */
+  --radius: 2px;
+  --radius-command: 6px;
+  --radius-window: 10px;
+
+  /* Motion, matched to the app */
+  --instant: 70ms;
+  --fast: 120ms;
+  --base: 170ms;
+  --slow: 240ms;
+  --enter: 460ms;
+  --hero-time: 760ms;
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-inout: cubic-bezier(0.55, 0, 0.2, 1);
+  --e-soft: cubic-bezier(0.22, 0.75, 0.28, 1);
+  --e-press: cubic-bezier(0.3, 0, 0.2, 1);
+}

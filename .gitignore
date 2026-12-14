@@ -1,0 +1,44 @@
+# --- Build artifacts ---
+target/
+src-tauri/target/
+src-tauri/gen/
+*.crate
+
+# --- IDE / editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+src-tauri/logs/
+**/claude-pool.log
+
+# --- App data / user sessions (never commit) ---
+.claude-pool/
+claude-pool.db
+secrets.json
+settings.json
+*.db
+*.sqlite
+
+# --- Markdown docs (excluded from source; README.md added separately) ---
+*.md
+!README.md
+
+# --- Random / scratch files ---
+1.blob
+*.ipynb
+*.mp4
+
+# --- Release binaries (uploaded to GitHub Releases, not the repo) ---
+*.deb
+*.AppImage
+finalrelease/
+src-tauri/target/release/bundle/

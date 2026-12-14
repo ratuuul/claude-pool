@@ -1,0 +1,205 @@
+/* ------------------------------------------------------------------ */
+/* Claude Pool — the sounding                                           */
+/* Tokens. Deep water, cold light, one signal.                          */
+/* ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ */
+/* Typefaces                                                            */
+/* Bricolage Grotesque — display. Archivo — prose. JetBrains Mono —   */
+/* data. Mono is never used for body copy. It only ever carries values. */
+/* ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: "Bricolage";
+  src: url("../fonts/bricolage-var.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrainsmono-var.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------ */
+/* Registered properties                                               */
+/* These let the browser interpolate them natively. Scroll-driven     */
+/* depth counting and scrubbed motion both depend on this.             */
+/* ------------------------------------------------------------------ */
+
+@property --depth {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --sweep {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --draw {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --mx {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --my {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 30%;
+}
+
+:root {
+  color-scheme: light;
+
+  /* ---------------------------------------------------------- ground */
+  /* Value does the work. Hue is rationed. */
+  --abyss: #f4f2ee;
+  --abyss-deep: #e9e6e0;
+  --trench: #eceae5;
+  --surface: #ffffff;
+  --shoal: #fbfaf8;
+
+  /* ---------------------------------------------------------- rules */
+  --hairline: rgba(22, 34, 40, 0.13);
+  --hairline-2: rgba(22, 34, 40, 0.22);
+  --hairline-3: rgba(22, 34, 40, 0.38);
+
+  /* ---------------------------------------------------------- chalk */
+  --chalk: #101a1f;
+  --chalk-dim: #46565e;
+  --chalk-faint: #78868d;
+
+  /* --------------------------------------------------------- signal */
+  /* One accent. It marks signal, never atmosphere. */
+  --signal: #0d8f80;
+  --signal-dim: #7ac9bf;
+  --signal-ink: #ffffff;
+
+  /* Used exactly once on the whole site: on the wall. */
+  --flare: #c2661a;
+
+  /* ---------------------------------------------------------- state */
+  --live: #1f8f4c;
+  --warn: #a9761a;
+  --fault: #c8364c;
+
+  /* The one place a shadow is allowed: a physical object on a surface. */
+  --lift: 0 1px 2px rgba(16, 26, 31, 0.05), 0 8px 24px -12px rgba(16, 26, 31, 0.14);
+  --lift-deep: 0 2px 4px rgba(16, 26, 31, 0.06),
+    0 18px 44px -18px rgba(16, 26, 31, 0.2);
+
+  /* Grain is the same on both grounds — a film, not a tint. */
+  --grain-opacity: 0.045;
+  --grain-blend: multiply;
+
+  /* ------------------------------------------------------------ type */
+  --font-display: "Bricolage", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas,
+    monospace;
+
+  --fs-display: clamp(3rem, 8vw, 7.6rem);
+  --fs-h2: clamp(1.95rem, 3.9vw, 3.4rem);
+  --fs-h3: clamp(1.35rem, 1.7vw, 1.8rem);
+  --fs-lede: clamp(1.05rem, 1.3vw, 1.35rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-micro: 0.6875rem;
+
+  /* ---------------------------------------------------------- space */
+  /* One fixed scale. No intermediate values anywhere else. */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 16px;
+  --s4: 24px;
+  --s5: 32px;
+  --s6: 48px;
+  --s7: 64px;
+  --s8: 96px;
+
+  --section: clamp(52px, 5.6vw, 84px);
+  --wide: 1340px;
+  --gutter: clamp(20px, 4.5vw, 72px);
+  --measure: 66ch;
+
+  /* ------------------------------------------------------- geometry */
+  /* Radius is near-zero everywhere except true pills. */
+  --r-pill: 999px;
+  --r-sharp: 2px;
+
+  /* --------------------------------------------------------- motion */
+  --instant: 70ms;
+  --fast: 130ms;
+  --base: 200ms;
+  --slow: 380ms;
+  --enter: 620ms;
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-inout: cubic-bezier(0.62, 0, 0.2, 1);
+  --e-press: cubic-bezier(0.3, 0, 0.2, 1);
+
+  /* The sounding: total depth of the column, in metres. */
+  --depth-max: 1900;
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark ground. The same instrument, lit from below the surface.       */
+/* ------------------------------------------------------------------ */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --abyss: #05080d;
+  --abyss-deep: #020407;
+  --trench: #0a1017;
+  --surface: #0e161f;
+  --shoal: #16202b;
+
+  --hairline: rgba(214, 232, 238, 0.11);
+  --hairline-2: rgba(214, 232, 238, 0.2);
+  --hairline-3: rgba(214, 232, 238, 0.34);
+
+  --chalk: #e6eef1;
+  --chalk-dim: #9fb0b8;
+  --chalk-faint: #63757e;
+
+  --signal: #4fe3d0;
+  --signal-dim: #2a8c84;
+  --signal-ink: #07120f;
+
+  --flare: #ffb86b;
+
+  --live: #58c98c;
+  --warn: #e5b65f;
+  --fault: #ff8292;
+
+  --lift: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 32px -14px rgba(0, 0, 0, 0.8);
+  --lift-deep: 0 2px 6px rgba(0, 0, 0, 0.6),
+    0 24px 56px -20px rgba(0, 0, 0, 0.9);
+
+  --grain-opacity: 0.05;
+  --grain-blend: screen;
+}

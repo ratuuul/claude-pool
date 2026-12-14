@@ -1,0 +1,653 @@
+/* ------------------------------------------------------------------ */
+/* App window and handoff demo                                         */
+/* Values lifted from frontend/index.html. Decorative shells only.      */
+/* ------------------------------------------------------------------ */
+
+.app-window,
+.demo {
+  font-family: var(--font-app);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--app-text);
+  background: var(--app-bg);
+  border: 1px solid var(--graphite-line);
+  border-radius: var(--radius-window);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-window {
+  box-shadow: 0 40px 80px -50px rgba(16, 17, 20, 0.55);
+}
+
+/* ---------------------------------------------------------- titlebar */
+
+.app-bar,
+.demo-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding-right: 12px;
+  background: var(--app-bg);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.app-brand {
+  width: 176px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 12px;
+  background: var(--app-surface);
+  border-right: 1px solid var(--app-border);
+}
+
+.app-mark {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--app-text);
+  color: var(--app-bg);
+  border-radius: 6px;
+  font-family: var(--font-app-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.app-brand-name {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-bar-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--app-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 3px 8px;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  background: var(--app-surface-2);
+  color: var(--app-muted);
+  font-family: var(--font-app-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------- dots */
+
+.dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--app-faint);
+}
+
+.dot--green {
+  background: var(--app-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-green) 14%, transparent);
+}
+
+.dot--amber {
+  background: var(--app-yellow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-yellow) 14%, transparent);
+}
+
+.dot--red {
+  background: var(--app-red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-red) 14%, transparent);
+}
+
+.dot--blue {
+  background: var(--app-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-blue) 14%, transparent);
+}
+
+/* ------------------------------------------------------------- window */
+
+.app-body {
+  display: flex;
+  min-height: 0;
+}
+
+.app-side {
+  width: 176px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 8px 8px;
+  background: var(--app-surface);
+  border-right: 1px solid var(--app-border);
+}
+
+.app-new {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-elevated);
+  color: var(--app-text);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.app-new::before {
+  content: "+";
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--app-border);
+  border-radius: 5px;
+  color: var(--app-muted);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.app-side-label {
+  padding: 14px 6px 5px;
+  font-family: var(--font-app-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--app-faint);
+}
+
+.app-account {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  color: var(--app-muted);
+}
+
+.app-account-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-account-hint {
+  font-family: var(--font-app-mono);
+  font-size: 9px;
+  color: var(--app-faint);
+  white-space: nowrap;
+}
+
+.app-account.is-active {
+  background: var(--app-surface-3);
+  color: var(--app-text);
+}
+
+.app-conv {
+  padding: 6px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--app-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-conv.is-active {
+  background: var(--app-surface-3);
+  color: var(--app-text);
+}
+
+.app-side-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--app-border);
+  font-size: 10.5px;
+  color: var(--app-faint);
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-bg);
+}
+
+.app-thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 18px 20px 10px;
+  min-height: 270px;
+}
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 86%;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--app-text);
+}
+
+.msg p {
+  margin: 0;
+}
+
+.msg--user {
+  align-self: flex-end;
+  max-width: 78%;
+  padding: 8px 10px;
+  background: var(--app-surface-3);
+  border-radius: 14px 14px 4px 14px;
+}
+
+.msg-who {
+  padding-left: 1px;
+  font-family: var(--font-app-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-faint);
+}
+
+.msg--user .msg-who {
+  display: none;
+}
+
+.app-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+  padding: 8px 10px;
+  border: 1px solid var(--app-border);
+  border-left: 2px solid var(--app-yellow);
+  border-radius: 8px;
+  background: var(--app-surface-2);
+  color: var(--app-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.app-toast b {
+  color: var(--app-text);
+  font-weight: 550;
+}
+
+.app-toast p {
+  margin: 0;
+}
+
+.app-toast .dot {
+  margin-top: 5px;
+}
+
+/* ----------------------------------------------------------- composer */
+
+.app-composer {
+  margin: 0 12px 8px;
+  padding: 9px 11px 7px;
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  background: var(--app-surface-2);
+}
+
+.app-composer-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--app-muted);
+}
+
+.app-composer-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.app-model {
+  font-size: 9.5px;
+  color: var(--app-faint);
+  white-space: nowrap;
+}
+
+.app-model b {
+  color: var(--app-muted);
+  font-weight: 500;
+}
+
+.app-send {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--app-text);
+  color: var(--app-bg);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.app-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 12px;
+  border-top: 1px solid var(--app-border);
+  font-family: var(--font-app-mono);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  color: var(--app-faint);
+}
+
+/* ----------------------------------------------------------- handoff */
+
+.demo {
+  position: relative;
+  max-width: 760px;
+  background: var(--app-bg);
+  border-radius: 13px;
+}
+
+.demo-bar {
+  height: 44px;
+  padding: 0 14px 0 12px;
+  background: var(--app-surface);
+}
+
+.demo-mark {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--app-text);
+  color: var(--app-bg);
+  font-family: var(--font-app-mono);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.demo-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-thread {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 456px;
+  padding: 22px 26px 16px 20px;
+  border-left: 0;
+  transition: border-color var(--base) var(--e-soft);
+}
+
+.demo-pill-ready {
+  display: inline;
+}
+
+.demo-pill-low,
+.demo-status-b {
+  display: none;
+}
+
+.demo[data-state="limit"] .demo-pill-ready {
+  display: none;
+}
+
+.demo[data-state="limit"] .demo-pill-low {
+  display: inline;
+}
+
+.demo[data-state="continued"] .demo-pill-ready {
+  display: none;
+}
+
+.demo[data-state="continued"] .demo-pill-low {
+  display: inline;
+}
+
+.demo[data-state="continued"] .demo-status-a {
+  display: none;
+}
+
+.demo[data-state="continued"] .demo-status-b {
+  display: inline;
+}
+
+.demo[data-state="limit"] .demo-pill .dot,
+.demo[data-state="continued"] .demo-pill .dot {
+  background: var(--app-yellow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-yellow) 14%, transparent);
+}
+
+.demo[data-state="continued"] .demo-pill .dot {
+  background: var(--app-yellow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-yellow) 14%, transparent);
+}
+
+
+.demo-msg {
+  max-width: 92%;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--app-text);
+}
+
+.demo-msg p {
+  margin: 0;
+}
+
+.demo-msg--user {
+  align-self: flex-end;
+  max-width: 78%;
+  padding: 10px 13px;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--app-surface-3);
+}
+
+.demo-who {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--font-app-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-faint);
+}
+
+.demo-msg--user .demo-who {
+  display: none;
+}
+
+.demo-toast,
+.demo-rotation,
+.demo-continued {
+  display: none;
+}
+
+.demo[data-state="limit"] .demo-toast,
+.demo[data-state="continued"] .demo-toast,
+.demo[data-state="continued"] .demo-rotation,
+.demo[data-state="continued"] .demo-continued {
+  display: block;
+  animation: demoIn var(--slow) var(--e-out) both;
+}
+
+.demo-toast {
+  align-self: stretch;
+  padding: 9px 12px;
+  border: 1px solid var(--app-border);
+  border-left: 2px solid var(--app-yellow);
+  border-radius: 8px;
+  background: var(--app-surface-2);
+  color: var(--app-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.demo-toast b {
+  color: var(--app-text);
+  font-weight: 550;
+}
+
+.demo-rotation {
+  padding: 10px 0;
+  border-top: 1px solid var(--app-border);
+  border-bottom: 1px solid var(--app-border);
+  font-family: var(--font-app-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--app-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo[data-state="continued"] .demo-pill .dot {
+  background: var(--app-yellow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-yellow) 14%, transparent);
+}
+
+.demo[data-state="limit"] .demo-pill .dot {
+  background: var(--app-yellow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-yellow) 14%, transparent);
+}
+
+.demo-composer {
+  margin: 0 18px 12px;
+  padding: 10px 12px 7px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-xl);
+  background: var(--app-surface-2);
+}
+
+.demo-composer-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.demo-composer-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--app-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-composer .app-send {
+  width: 26px;
+  height: 26px;
+}
+
+.demo-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 18px;
+  border-top: 1px solid var(--app-border);
+  font-family: var(--font-app-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  color: var(--app-faint);
+}
+
+@keyframes demoIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-brand {
+    width: 150px;
+  }
+
+  .app-side {
+    width: 150px;
+  }
+
+  .app-thread {
+    min-height: 230px;
+    padding: 15px 14px 8px;
+  }
+
+  .app-bar-title {
+    font-size: 11px;
+  }
+
+  .app-account-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .demo-thread {
+    padding: 18px 16px 14px 32px;
+    min-height: 430px;
+  }
+
+  .demo-msg {
+    font-size: 13.5px;
+  }
+
+  .demo-bar {
+    padding: 0 10px;
+  }
+
+  .demo-pill {
+    display: none;
+  }
+}

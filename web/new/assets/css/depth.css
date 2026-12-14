@@ -1,0 +1,478 @@
+/* ------------------------------------------------------------------ */
+/* Claude Pool — the sounding                                           */
+/* The depth layer: strata, contours, sonar, gauge, grain.             */
+/*                                                                      */
+/* Discipline: grain and texture occur exactly ONCE on this page.       */
+/* Contour marks live on one technical band, never over text.           */
+/* ------------------------------------------------------------------ */
+
+/* ================================================== the grain, once */
+
+/* A single film grain over the whole page. Applied to body, so it     */
+/* covers every section without any section opting in.                 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ============================================== the depth gauge */
+
+/* Pinned to the right edge. Counts the descent, in metres.             */
+.gauge {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  width: 64px;
+  pointer-events: none;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+
+.gauge-rail {
+  position: relative;
+  width: 1px;
+  height: 100%;
+  margin-right: 22px;
+  background: var(--hairline);
+}
+
+/* Ticks march down the rail. The lit one marks current depth. */
+.gauge-ticks {
+  position: absolute;
+  inset: 0;
+}
+
+.gauge-tick {
+  position: absolute;
+  left: 0;
+  width: 7px;
+  height: 1px;
+  background: var(--hairline-2);
+}
+
+.gauge-tick.is-major {
+  width: 13px;
+  background: var(--hairline-3);
+}
+
+/* The travelling indicator: a bright mark at the current depth. */
+.gauge-marker {
+  position: absolute;
+  left: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 14%, transparent);
+  transform: translateY(-50%);
+}
+
+.gauge-readout {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-data);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--chalk-faint);
+  white-space: nowrap;
+}
+
+.gauge-depth {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge-depth::after {
+  content: counter(depth);
+}
+
+.gauge-label {
+  text-transform: uppercase;
+}
+
+/* ============================================ the scroll counter */
+
+/* Native interpolation. The browser does the counting, not JS.       */
+.gauge-depth {
+  counter-reset: depth var(--depth);
+}
+
+/* ================================================== the strata */
+
+/* Sections sit at their own depth value. A hard seam, never a wash.  */
+.stratum-section {
+  position: relative;
+}
+
+/* A hairline horizon at the top of each stratum. */
+.stratum-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 1px;
+  background: var(--hairline);
+}
+
+/* ============================================== the sonar ping */
+
+/* The ping rig sits behind the demo. Rings expand from an origin.     */
+.ping-ring {
+  animation: pingExpand linear both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 60%;
+}
+
+.ping-ring--2 {
+  animation-delay: -1.2s;
+}
+
+.ping-ring--3 {
+  animation-delay: -2.4s;
+}
+
+@keyframes pingExpand {
+  from {
+    transform: scale(0);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(38);
+    opacity: 0;
+  }
+}
+
+/* The origin pulses while the section is in view. */
+@keyframes originPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 40%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--signal) 0%, transparent);
+  }
+}
+
+/* ============================================== the contour chart */
+
+/* Contour lines draw themselves as the chart scrolls into view.       */
+/* The drawn state is the default. The scroll-driven animation only     */
+/* supplies the undrawn state, so a browser that never runs the        */
+/* animation still shows the chart complete.                            */
+.contour-line {
+  stroke-dasharray: var(--len, 1400);
+  stroke-dashoffset: 0;
+  animation: contourDraw linear both;
+  animation-timeline: view();
+  animation-range: entry 5% cover 45%;
+}
+
+@keyframes contourDraw {
+  from {
+    stroke-dashoffset: var(--len, 1400);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The depth scale printed along the left of the chart. */
+.contour-scale text {
+  font-family: var(--font-data);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  fill: var(--chalk-faint);
+}
+
+.contour-grid {
+  stroke: var(--hairline);
+  stroke-width: 1;
+}
+
+/* ================================================ scroll reveals */
+
+/* Clip-path wipe. Reads as a shutter opening, not a fade.            */
+/* Same rule as the contours: revealed is the default state, and the  */
+/* animation supplies the hidden state. Nothing is ever stuck shut.    */
+.reveal {
+  clip-path: inset(0 0 0 0);
+  animation: revealWipe linear both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 42%;
+}
+
+@keyframes revealWipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The hero lines animate on load, not on scroll — the page opens at  */
+/* The visible state is the default; the animation supplies the wipe.  */
+@property --hero-wipe {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.hero-line > span {
+  clip-path: inset(0 var(--hero-wipe) 0 0);
+}
+
+@keyframes heroWipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(0.12em);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+/* The console rises into place. */
+@keyframes consoleRise {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The copy under the headline staggers in. */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ================================================== the spotlight */
+
+/* A single cursor-reactive light. One layer, one listener.            */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+  background: radial-gradient(
+    circle 340px at var(--mx) var(--my),
+    color-mix(in srgb, var(--signal) 7%, transparent),
+    transparent 70%
+  );
+  transition: opacity var(--slow) var(--e-out);
+}
+
+/* ============================================ the scroll progress */
+
+/* A hairline at the very top of the viewport. */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 110;
+  height: 1px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  animation: progressGrow linear both;
+  animation-timeline: scroll(root);
+}
+
+@keyframes progressGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ================================================== reduced motion */
+
+/* Motion is opt-in. Under `reduce` the scroll-scrubbed effects are
+   not merely slowed — they are replaced by their end states, so the
+   page is complete and still on the first read.                       */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+    clip-path: inset(0 0 0 0);
+  }
+
+  .contour-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .ping-ring {
+    animation: none;
+    opacity: 0.18;
+  }
+
+  .ping-origin {
+    animation: none;
+  }
+
+  .hero-line > span,
+  .console,
+  .hero-fade {
+    animation: none;
+  }
+}
+
+/* With motion on, everything below is opt-in.                        */
+@media (prefers-reduced-motion: no-preference) {
+  /* The hero opens with a wipe, the console rises, the copy fades in. */
+  .hero-line > span {
+    animation: heroWipe 900ms var(--e-out) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+  }
+
+  .console {
+    animation: consoleRise 1100ms var(--e-out) both 240ms;
+  }
+
+  .hero-fade {
+    animation: fadeRise 800ms var(--e-out) both;
+    animation-delay: calc(var(--i, 0) * 80ms + 420ms);
+  }
+
+  .ping-origin {
+    animation: originPulse 2.8s var(--e-inout) infinite;
+  }
+
+  /* The marker rides the rail as the page descends. */
+  .gauge-marker {
+    animation: gaugeDescend linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes gaugeDescend {
+    from {
+      top: 0;
+    }
+    to {
+      top: 100%;
+    }
+  }
+
+  /* The depth number counts up natively. The animation runs on the
+     gauge root so the counter and the marker read the same value. */
+  .gauge {
+    animation: depthCount linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes depthCount {
+    from {
+      --depth: 0;
+    }
+    to {
+      --depth: 1900;
+    }
+  }
+
+  .gauge-readout {
+    animation: readoutRide linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes readoutRide {
+    from {
+      transform: translateX(-50%) translateY(0);
+    }
+    to {
+      transform: translateX(-50%) translateY(-38vh);
+    }
+  }
+}
+
+/* Without scroll timelines the depth is static and the reveals stay
+   open. The page still reads completely.                              */
+@supports not (animation-timeline: scroll(root)) {
+  .reveal,
+  .hero-line > span {
+    clip-path: none;
+  }
+
+  .contour-line {
+    stroke-dashoffset: 0;
+  }
+
+  .ping-ring {
+    animation: none;
+    opacity: 0.18;
+  }
+}
+
+/* ========================================================= mobile */
+
+@media (max-width: 1023px) {
+  /* The gutter gauge folds into a top-edge readout. */
+  .gauge {
+    width: 100%;
+    height: auto;
+    bottom: auto;
+    align-items: flex-start;
+  }
+
+  .gauge-rail {
+    display: none;
+  }
+
+  .gauge-readout {
+    position: fixed;
+    top: 74px;
+    right: var(--gutter);
+    bottom: auto;
+    transform: none;
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--s2);
+  }
+
+  .gauge-label {
+    display: none;
+  }
+
+  .gauge-marker {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .spotlight {
+    display: none;
+  }
+}

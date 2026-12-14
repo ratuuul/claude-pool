@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Claude Pool — brand mark (master, 1024x1024 artboard).
+     Motif: two overlapping circles inside a solid slate rounded-square,
+     evoking a pool of sessions rotating. Flat, no gradients, no fine detail.
+     Colors: slate-800 container, cyan-400 + white symbol — distinct from
+     Claude.ai, no red/orange. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect x="40" y="40" width="944" height="944" rx="190" fill="#1E293B"/>
+  <circle cx="380" cy="380" r="300" fill="#22D3EE"/>
+  <circle cx="644" cy="644" r="300" fill="#F1F5F9"/>
+</svg>

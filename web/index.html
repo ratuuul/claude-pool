@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Pool: keep the conversation going</title>
+  <meta name="description" content="Claude Pool keeps your free Claude accounts in one local Linux app. When one hits its limit, the next message continues the same thread, briefed with the turns it missed.">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/mock.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Claude Pool: keep the conversation going">
+  <meta property="og:description" content="Free Claude accounts, pooled in one local Linux app. When a limit lands, the next message continues the same thread.">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Claude Pool: a dark desktop app window on warm paper, showing an account limit and the switched conversation.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Claude Pool home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="M3 6h13" stroke="currentColor" stroke-width="2" stroke-linecap="butt"/>
+        <path d="M16 6a6 6 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="butt"/>
+        <path d="M16 18H3" stroke="var(--teal)" stroke-width="2" stroke-linecap="butt"/>
+      </svg>
+      <span class="brand-name">Claude Pool</span>
+    </a>
+    <span class="header-rule" aria-hidden="true"></span>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#handoff">The handoff</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--small" href="#download">Download</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 5h14M2 9h14M2 13h14"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="wrap">
+      <a href="#how">How it works <span>01</span></a>
+      <a href="#handoff">The handoff <span>02</span></a>
+      <a href="#privacy">Privacy <span>03</span></a>
+      <a href="#questions">Questions <span>04</span></a>
+      <a class="btn" href="#download">Download for Linux</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ------------------------------------------------------------- hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker" data-hero="kicker">
+          <span>Free</span><span class="sep">/</span><span>Linux</span><span class="sep">/</span><span>v0.1.0</span>
+        </p>
+        <h1 id="hero-title">
+          <span class="hero-line"><span>Keep the</span></span>
+          <span class="hero-line"><span>conversation</span></span>
+          <span class="hero-line"><span>going.</span></span>
+        </h1>
+        <div class="hero-rule" data-hero="rule" aria-hidden="true"></div>
+        <p class="lede" data-hero="lede">
+          Claude Pool keeps your free Claude accounts in one local app. When one
+          hits its limit, the next message continues the same thread, briefed
+          with the turns it missed.
+        </p>
+        <div class="hero-cta" data-hero="cta">
+          <a class="btn" href="#download">
+            Download for Linux
+            <svg class="arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 1v10M2 7l4 4 4-4"/></svg>
+          </a>
+          <a class="arrow-link" href="#handoff">See the handoff <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-spec" data-hero="spec">v0.1.0 · .deb 5.7 MB · amd64 · no server</p>
+        <p class="hero-honest" data-hero="spec">Unofficial. Not affiliated with Anthropic.</p>
+      </div>
+
+      <figure class="hero-window">
+        <div class="app-window" aria-hidden="true">
+          <div class="app-bar">
+            <div class="app-brand">
+              <span class="app-mark">CP</span>
+              <span class="app-brand-name">Claude Pool</span>
+            </div>
+            <span class="app-bar-title">A long weekend in Lisbon</span>
+            <span class="app-pill"><i class="dot dot--green"></i>2/3 ready</span>
+          </div>
+          <div class="app-body">
+            <aside class="app-side">
+              <div class="app-new">New chat</div>
+              <div class="app-side-label">Pool</div>
+              <div class="app-account"><i class="dot dot--green"></i><span class="app-account-name">Account 1</span><span class="app-account-hint">ready</span></div>
+              <div class="app-account is-active"><i class="dot dot--green"></i><span class="app-account-name">Account 2</span><span class="app-account-hint">ready</span></div>
+              <div class="app-account"><i class="dot dot--amber"></i><span class="app-account-name">Account 3</span><span class="app-account-hint">14:41</span></div>
+              <div class="app-side-label">Conversations</div>
+              <div class="app-conv is-active">A long weekend in Lisbon</div>
+              <div class="app-conv">Tax stuff, again</div>
+              <div class="app-side-foot">Accounts · Settings · Theme</div>
+            </aside>
+            <div class="app-main">
+              <div class="app-thread">
+                <div class="msg msg--user"><p>Three days in Lisbon, late October. Two good dinners, one day trip, and as much walking as possible.</p></div>
+                <div class="msg">
+                  <span class="msg-who">Account 1 · Sonnet 5</span>
+                  <p>Start with Alfama on Friday. Walk up to the castle before lunch, then eat late in Graça. Saturday is the day trip; keep Sunday for Belém and the river.</p>
+                </div>
+                <div class="msg msg--user"><p>Book the day trip for Saturday. Sintra or Cascais?</p></div>
+                <div class="msg">
+                  <span class="msg-who">Account 1 · Sonnet 5</span>
+                  <p>Sintra if you want the palaces, Cascais if you want the coast. With one day, take Sintra early and add Quinta da Regaleira.</p>
+                </div>
+                <div class="msg msg--user"><p>We’re staying in Príncipe Real, so keep Friday close to the hotel.</p></div>
+                <div class="app-toast">
+                  <i class="dot dot--amber"></i>
+                  <p><b>Account limit reached.</b> Next message will use another account.</p>
+                </div>
+              </div>
+              <div class="app-composer">
+                <p class="app-composer-text">Great. Book Sintra, and find a late dinner near the…</p>
+                <div class="app-composer-bar">
+                  <span class="app-model">Model <b>Sonnet 5</b></span>
+                  <span class="app-send" aria-hidden="true">↑</span>
+                </div>
+              </div>
+              <div class="app-status"><i class="dot dot--green"></i>Account 1 · ready · resets 14:41</div>
+            </div>
+          </div>
+        </div>
+        <figcaption>The pool at the moment one account runs out. Real states, real settings.</figcaption>
+        <p class="sr-only">A screenshot of the Claude Pool desktop app. Three accounts are in the pool: Account 1 and Account 2 are ready, Account 3 is cooling down until 14:41. A conversation about a weekend in Lisbon is open. A toast says the account limit has been reached and the next message will use another account. A draft message is waiting in the composer.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------- rope band -->
+  <div class="rope-band" aria-hidden="true">
+    <div class="wrap">
+      <span>Limit · 02:41</span>
+      <span>→ Account 02</span>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------------------- pool -->
+  <section class="section" id="pool" aria-labelledby="pool-title">
+    <div class="wrap pool-grid">
+      <div class="section-intro" data-reveal>
+        <p class="eyebrow">The pool</p>
+        <h2 id="pool-title">Three accounts.<br>One conversation.</h2>
+        <p class="lede">Each account keeps its own Claude session. The pool tracks who is ready, who is cooling down, and who needs a sign-in. You never manage that by hand.</p>
+        <p class="note">Two accounts minimum. Add as many as you have.</p>
+      </div>
+      <div data-reveal>
+        <table class="lane-board">
+          <caption class="sr-only">Example pool of three Claude accounts and their current states</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-lane">Lane</th>
+              <th scope="col">Account</th>
+              <th scope="col" class="col-state">State</th>
+              <th scope="col" class="col-reset">Reset</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="lane">01</td>
+              <th scope="row" class="account">Account 1</th>
+              <td><span class="state state--ready"><i class="dot"></i>Ready</span></td>
+              <td class="reset">—</td>
+            </tr>
+            <tr>
+              <td class="lane">02</td>
+              <th scope="row" class="account">Account 2</th>
+              <td><span class="state state--cooling"><i class="dot"></i>Cooling down</span></td>
+              <td class="reset">14:41</td>
+            </tr>
+            <tr>
+              <td class="lane">03</td>
+              <th scope="row" class="account">Account 3</th>
+              <td><span class="state state--login"><i class="dot"></i>Needs login</span></td>
+              <td class="reset">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="legend" aria-hidden="true">
+          <span><i class="r"></i>Ready</span>
+          <span><i class="c"></i>Cooling down</span>
+          <span><i class="l"></i>Needs login</span>
+        </div>
+        <p class="board-note">State is checked when a message is sent. A lane that needs login stays out of rotation until you sign in.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------- handoff -->
+  <section class="dark handoff" id="handoff" aria-labelledby="handoff-title">
+    <div class="wrap handoff-grid">
+      <div class="handoff-intro" data-reveal>
+        <p class="eyebrow eyebrow--dark">The handoff</p>
+        <h2 id="handoff-title">The limit arrives mid&#8209;thought. The thread doesn’t.</h2>
+        <p class="lede">When an account runs out, the next message goes to another one. It receives a brief of the last six turns, not the whole conversation, so the thread keeps its shape.</p>
+        <p class="caption">An example conversation. The handoff happens on the next message.</p>
+        <p class="annotation">The limit, not a failure</p>
+      </div>
+
+      <div class="demo-shell" data-reveal>
+        <div class="demo" id="handoff-demo" data-state="before" aria-live="off">
+          <div class="demo-bar">
+            <span class="demo-mark" aria-hidden="true">CP</span>
+            <span class="demo-title">A long weekend in Lisbon</span>
+            <span class="app-pill demo-pill">
+              <i class="dot dot--green"></i>
+              <span class="demo-pill-ready">2/3 ready</span>
+              <span class="demo-pill-low">1/3 ready</span>
+            </span>
+          </div>
+          <div class="demo-thread">
+            <div class="demo-msg demo-msg--user"><p>Three days in Lisbon, late October. Two good dinners, one day trip, and as much walking as possible.</p></div>
+            <div class="demo-msg">
+              <span class="demo-who">Account 1 · Sonnet 5</span>
+              <p>Start with Alfama on Friday. Walk up to the castle before lunch, then eat late in Graça. Keep Sunday for Belém and the river.</p>
+            </div>
+            <div class="demo-msg demo-msg--user"><p>Book the day trip for Saturday. Sintra or Cascais?</p></div>
+            <div class="demo-msg">
+              <span class="demo-who">Account 1 · Sonnet 5</span>
+              <p>Sintra if you want the palaces, Cascais for the coast. With one day, take Sintra early and add Quinta da Regaleira.</p>
+            </div>
+            <div class="demo-toast"><b>Account limit reached.</b> Next message will use another account.</div>
+            <div class="demo-rotation">⟳ ROTATED 14:41 · ACCOUNT 1 COOLING · ACCOUNT 2 · BRIEFED WITH 6 TURNS</div>
+            <div class="demo-msg demo-continued">
+              <span class="demo-who">Account 2 · Sonnet 5</span>
+              <p>Booked for Saturday at 09:10. Dinner near the river at 21:00, a twelve-minute walk from your hotel. I kept the rest of the plan as it was.</p>
+            </div>
+          </div>
+          <div class="demo-composer">
+            <div class="demo-composer-row">
+              <span class="demo-composer-text">Great. Book Sintra, and find a late dinner near the…</span>
+              <span class="app-send" aria-hidden="true">↑</span>
+            </div>
+          </div>
+          <div class="demo-status">
+            <i class="dot dot--green"></i>
+            <span class="demo-status-a">answered by Account 1</span>
+            <span class="demo-status-b">answered by Account 2</span>
+          </div>
+        </div>
+
+        <div class="demo-controls">
+          <div class="seg" role="group" aria-label="Handoff state">
+            <button type="button" data-demo-state="before" aria-pressed="true">Before</button>
+            <button type="button" data-demo-state="limit" aria-pressed="false">At the limit</button>
+            <button type="button" data-demo-state="continued" aria-pressed="false">Continued</button>
+          </div>
+          <span class="spacer"></span>
+          <button class="ghost-btn" type="button" data-demo-replay>
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6a4 4 0 1 1 1.2 2.8M2 2v4h4"/></svg>
+            Replay
+          </button>
+          <button class="ghost-btn" type="button" data-demo-pause aria-pressed="false">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2v8M8 2v8"/></svg>
+            <span>Pause</span>
+          </button>
+        </div>
+
+        <details class="handoff-details">
+          <summary>Exactly what carries over</summary>
+          <p>The next account gets the last six turns, the selected model, and your system prompt. It does not get your files, your settings, or anything from the other accounts. Set the brief to zero and the handoff is disabled.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ setup -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Setup</p>
+          <h2 id="how-title">Once. Then leave it alone.</h2>
+        </div>
+        <p class="lede" data-reveal>Three steps, one of which is signing in twice. There is no account to create, no key to paste into a config file, and no daemon to keep alive.</p>
+      </div>
+
+      <div class="setup-list">
+        <div class="setup-row" data-reveal>
+          <span class="setup-num">01</span>
+          <h3>Add the accounts.</h3>
+          <div class="setup-copy">
+            Sign in to each free Claude account in a real browser window. Claude Pool keeps the session locally and deletes the temporary profile. Two minutes per account.
+          </div>
+          <div class="setup-artifact" aria-hidden="true">
+            <div class="chip-row">
+              <span class="chip"><i></i>Account 1</span>
+              <span class="chip"><i></i>Account 2</span>
+            </div>
+          </div>
+        </div>
+        <div class="setup-row" data-reveal>
+          <span class="setup-num">02</span>
+          <h3>Use it like Claude.</h3>
+          <div class="setup-copy">
+            Ask, paste, attach a file, pick a model. Sticky keeps a conversation on one account; balanced spreads turns across the pool.
+          </div>
+          <div class="setup-artifact" aria-hidden="true">
+            <div class="chip-row">
+              <span class="chip">Sticky</span>
+              <span class="chip chip--cool">Balanced</span>
+            </div>
+          </div>
+        </div>
+        <div class="setup-row" data-reveal>
+          <span class="setup-num">03</span>
+          <h3>Let the pool do the rest.</h3>
+          <div class="setup-copy">
+            When a limit lands, the next message continues on another account. You don’t copy anything or start over. The thread stays one thread.
+          </div>
+          <div class="setup-artifact" aria-hidden="true">
+            <div class="chip-row">
+              <span class="chip chip--cool"><i></i>Rotated 14:41</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="setup-fine">Linux x86_64 only · no Windows · no Mac · no arm64 build</p>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------ under hood -->
+  <section class="section section--tint" id="settings" aria-labelledby="hood-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Under the hood</p>
+          <h2 id="hood-title">The knobs are real.</h2>
+        </div>
+        <p class="lede" data-reveal>Nothing here is hidden behind an algorithm. These are the settings that decide when a conversation moves.</p>
+      </div>
+
+      <div class="hood-grid">
+        <div class="ledger" data-reveal>
+          <div class="ledger-row"><span class="ledger-key">Rotation</span><span class="ledger-val">Sticky or balanced</span></div>
+          <div class="ledger-row"><span class="ledger-key">Cooldown</span><span class="ledger-val">60 minutes by default</span></div>
+          <div class="ledger-row"><span class="ledger-key">Brief</span><span class="ledger-val">Up to 6 recent turns</span></div>
+          <div class="ledger-row"><span class="ledger-key">Rotations</span><span class="ledger-val">Up to 5 per message</span></div>
+          <div class="ledger-row"><span class="ledger-key">Sessions</span><span class="ledger-val">Local, <code>0600</code>, 28-day browser cookie</span></div>
+          <div class="ledger-row"><span class="ledger-key">Storage</span><span class="ledger-val"><code>~/.local/share/claude-pool/claude-pool.db</code></span></div>
+          <div class="ledger-row"><span class="ledger-key">Platforms</span><span class="ledger-val">Linux x86_64, WebKitGTK</span></div>
+        </div>
+
+        <div class="frag-col" data-reveal>
+          <div class="settings-fragment" aria-hidden="true">
+            <div class="frag-head">
+              <h3>Settings · Rotation</h3>
+              <span class="frag-tag">Defaults</span>
+            </div>
+            <div class="setting">
+              <span>Account selection</span>
+              <span class="mini-seg"><span class="on">Sticky</span><span>Balanced</span></span>
+            </div>
+            <div class="setting">
+              <span>Cooldown minutes</span>
+              <span class="value">60</span>
+            </div>
+            <div class="setting">
+              <span>Max rotations per message</span>
+              <span class="value">5</span>
+            </div>
+            <div class="setting">
+              <span>Context messages after rotation</span>
+              <span class="value">6</span>
+            </div>
+            <p class="frag-foot">Applies to new messages</p>
+          </div>
+        </div>
+        <p class="sr-only">The settings panel offers sticky or balanced account selection, a 60 minute cooldown, a maximum of 5 rotations per message, and 6 context messages carried into a handoff.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- what isn't -->
+  <section class="section" id="honestly" aria-labelledby="isnt-title">
+    <div class="wrap section-head">
+      <div class="section-intro" data-reveal>
+        <p class="eyebrow">Honestly</p>
+        <h2 id="isnt-title">What this isn’t.</h2>
+        <p class="lede">Four caveats, stated before the download. None of them are temporary.</p>
+      </div>
+      <div data-reveal>
+        <div class="isnt-list">
+          <div class="isnt-row">
+            <h3>Official</h3>
+            <p>Not affiliated with Anthropic. Rotating free accounts may conflict with their terms of service.</p>
+          </div>
+          <div class="isnt-row">
+            <h3>A bypass</h3>
+            <p>Free-tier limits still apply, on every account you add. The pool moves the work; it does not erase the ceiling.</p>
+          </div>
+          <div class="isnt-row">
+            <h3>Portable</h3>
+            <p>Linux x86_64 only. No Windows build, no Mac build, no arm64 build. WebKitGTK is a hard dependency.</p>
+          </div>
+          <div class="isnt-row">
+            <h3>Finished</h3>
+            <p>v0.1.0, written by one developer. No roadmap promises and no paid tier waiting at the end of the page.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------------- privacy -->
+  <section class="section" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap privacy-grid">
+      <div class="section-intro" data-reveal>
+        <p class="eyebrow">Privacy</p>
+        <h2 id="privacy-title">There is no server to trust.</h2>
+        <p class="lede">Claude Pool is a desktop app with a local database. Chats, settings, and session cookies stay in your home directory. The only outbound traffic is to claude.ai, over your own session.</p>
+        <p class="privacy-more"><a class="arrow-link" href="privacy.html">Read the full note <span aria-hidden="true">→</span></a></p>
+      </div>
+      <div data-reveal>
+        <div class="path-cols">
+          <div class="path-col">
+            <h3>Stays here</h3>
+            <ul>
+              <li>Chats<code>claude-pool.db</code></li>
+              <li>Sessions<code>secrets.json · 0600</code></li>
+              <li>Settings<code>settings.json</code></li>
+              <li>Logs<code>claude-pool.log · redacted</code></li>
+            </ul>
+          </div>
+          <div class="path-col">
+            <h3>Leaves here</h3>
+            <ul>
+              <li>Your messages<code>→ claude.ai</code></li>
+              <li>Session checks<code>→ claude.ai</code></li>
+              <li>Anonymous telemetry<code>none</code></li>
+              <li>Analytics or ads<code>none</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 400 160" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">Claude Pool connects your device directly to claude.ai</title>
+            <desc id="diagram-desc">Your device sends a direct HTTPS request to claude.ai using your own session. A dashed branch points to a crossed-out box labelled no intermediate server.</desc>
+
+            <g fill="none" stroke="#101114" stroke-width="1.4">
+              <rect x="14" y="22" width="108" height="64" rx="3"/>
+              <rect x="278" y="22" width="108" height="64" rx="3"/>
+            </g>
+
+            <g fill="none" stroke="#b9b2a3" stroke-width="1.2" stroke-linecap="round">
+              <path d="M32 42h58M32 54h42M32 66h52"/>
+            </g>
+
+            <g fill="none" stroke="#0c6b5f" stroke-width="1.3" opacity="0.45">
+              <path d="M318 50h52M318 60h36"/>
+            </g>
+            <circle cx="296" cy="34" r="3" fill="#0c6b5f"/>
+
+            <g font-family="Spline Sans Mono, monospace" font-size="11" letter-spacing="0.05em" fill="#101114" text-anchor="middle">
+              <text x="68" y="106">YOUR DEVICE</text>
+              <text x="332" y="106">CLAUDE.AI</text>
+            </g>
+            <g font-family="Spline Sans Mono, monospace" font-size="9.5" letter-spacing="0.05em" fill="#62676f" text-anchor="middle">
+              <text x="68" y="122">ALL LOCAL</text>
+              <text x="332" y="122">YOUR SESSION</text>
+            </g>
+
+            <g stroke="#0c6b5f" stroke-width="1.6" fill="none">
+              <path d="M126 54h142"/>
+              <path d="M260 48l8 6-8 6"/>
+            </g>
+            <text x="197" y="44" font-family="Spline Sans Mono, monospace" font-size="9.5" letter-spacing="0.05em" fill="#0c6b5f" text-anchor="middle">DIRECT HTTPS</text>
+
+            <g stroke="#8a8d93" stroke-width="1" stroke-dasharray="3 5" fill="none">
+              <path d="M197 54v50"/>
+              <rect x="165" y="104" width="64" height="22" rx="2"/>
+            </g>
+            <g stroke="#c62f45" stroke-width="1.2" opacity="0.75">
+              <path d="M171 109l52 12M223 109l-52 12"/>
+            </g>
+            <text x="197" y="144" font-family="Spline Sans Mono, monospace" font-size="9.5" letter-spacing="0.05em" fill="#62676f" text-anchor="middle">NO INTERMEDIATE SERVER</text>
+          </svg>
+          <figcaption>Everything local except the request you would have made anyway</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- questions -->
+  <section class="section section--tint" id="questions" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="faq-left" data-reveal>
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Fair questions.</h2>
+        <p class="lede">The mechanism, and the fine print. No answers that begin with “simply”.</p>
+        <p class="note">Answers reflect v0.1.0, the only release.</p>
+      </div>
+      <div data-reveal>
+        <div class="faq-group">
+          <p class="faq-group-label">Mechanism</p>
+          <details class="faq-item">
+            <summary>What happens when every account is cooling down?<span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Sending pauses. The status bar shows the next reset, and the app retries on its own. Nothing already in the thread is lost, and your draft stays in the composer.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Does the next account know what we were discussing?<span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Up to six recent turns, plus the selected model and your system prompt. Each account keeps its own remote thread and a sync cursor, so it gets exactly what it missed.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Do I have to stay signed in to a browser?<span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">No. If a session expires, sign in again in any browser and the app adopts the new session. The 28-day cookie date is browser policy, not a session lifetime.</div>
+          </details>
+        </div>
+
+        <div class="faq-group">
+          <p class="faq-group-label">Fine print</p>
+          <details class="faq-item">
+            <summary>Is this allowed?<span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><strong>It may conflict with Anthropic’s terms of service.</strong> Claude Pool is unofficial, free, and meant for personal use. Rotating free accounts is the whole mechanism, so treat that as the risk it is rather than a footnote.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Is my conversation on your server?<span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">There is no server. The database is a file in your home directory, and this website has no analytics, no cookies, and no third-party fonts.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Is it actually free?<span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Yes. No paid tier, no trial clock. It uses the free accounts you already have, with the limits those accounts already carry.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------- download -->
+  <section class="section section--lg" id="download" aria-labelledby="download-title">
+    <div class="wrap download-grid">
+      <div class="section-intro" data-reveal>
+        <p class="eyebrow">Download</p>
+        <h2 id="download-title">Take the pool home.</h2>
+        <p class="lede">Two builds, same code, both unsigned. Check the SHA-256 before you install.</p>
+        <p class="note">First run: install, open, sign in to two accounts. Nothing else.</p>
+        <div class="verify">
+          <p class="verify-label">Verify the file</p>
+          <code>sha256sum Claude-Pool_0.1.0_amd64.deb
+            sha256sum Claude-Pool_0.1.0_amd64.AppImage</code>
+          <p class="verify-note">Compare the output with the checksum beside each build.</p>
+        </div>
+      </div>
+
+      <div class="builds" data-reveal>
+        <div class="build">
+          <div class="build-head">
+            <span class="build-name">.deb</span>
+            <span class="build-meta">5.7 MB · amd64</span>
+          </div>
+          <p class="build-note">Debian 12, Ubuntu 22.04 and 24.04.</p>
+          <div class="command">
+            <code><span class="prompt">$</span> sudo apt install ./claude-pool_0.1.0_amd64.deb</code>
+            <button class="copy" type="button" data-copy="sudo apt install ./claude-pool_0.1.0_amd64.deb" aria-label="Copy .deb install command">COPY</button>
+          </div>
+          <div class="build-foot">
+            <span class="sha">SHA-256 d789e0a81301544a6eaf03c1e9d8536e2adb6cf7bd4d7a96442b18fb65ad9a2a</span>
+            <a class="build-dl" href="downloads/Claude-Pool_0.1.0_amd64.deb" download>Download .deb <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="build">
+          <div class="build-head">
+            <span class="build-name">AppImage</span>
+            <span class="build-meta">111 MB · amd64</span>
+          </div>
+          <p class="build-note">Any distro with WebKitGTK available.</p>
+          <div class="command">
+            <code><span class="prompt">$</span> chmod +x Claude-Pool_0.1.0_amd64.AppImage</code>
+            <button class="copy" type="button" data-copy="chmod +x Claude-Pool_0.1.0_amd64.AppImage" aria-label="Copy AppImage command">COPY</button>
+          </div>
+          <div class="build-foot">
+            <span class="sha">SHA-256 3981fa33f7c76563395c69f0689e4afd9e3e8a765b4e04fa621abf2cf1bde158</span>
+            <a class="build-dl" href="downloads/Claude-Pool_0.1.0_amd64.AppImage" download>Download AppImage <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <p class="first-run"><b>Unsigned builds.</b> Your system will warn you. That warning is correct: review the checksum, then decide.</p>
+      </div>
+
+      <p class="disclaimer">
+        Unofficial. Not affiliated with or endorsed by Anthropic. Claude and
+        claude.ai are trademarks of Anthropic. Rotating free accounts may conflict
+        with their terms of service. Claude Pool is provided as-is, with no
+        warranty. Linux x86_64 only.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Claude Pool, back to top">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M3 6h13" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 6a6 6 0 0 1 0 12" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 18H3" stroke="var(--teal)" stroke-width="2"/>
+          </svg>
+          <span class="brand-name">Claude Pool</span>
+        </a>
+        <p>A local desktop app for Linux. Built because free tiers end.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#how">How it works <span>01</span></a></li>
+            <li><a href="#handoff">The handoff <span>02</span></a></li>
+            <li><a href="#download">Download <span>03</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Fine print</h3>
+          <ul>
+            <li><a href="privacy.html">Privacy note <span>04</span></a></li>
+            <li><a href="#honestly">What this isn’t <span>05</span></a></li>
+            <li><a href="#questions">Questions <span>06</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Free · Unofficial · Not affiliated with Anthropic</span>
+      <span class="meta"><span>v0.1.0 · 2026-12</span><a href="#top">Top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>No return · Claude Pool</title>
+  <meta name="description" content="That page is not here. The conversation continues back home.">
+  <meta name="theme-color" content="#05080d">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrainsmono-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/depth.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Claude Pool home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="M3 6h13" stroke="currentColor" stroke-width="2"/>
+        <path d="M16 6a6 6 0 0 1 0 12" stroke="currentColor" stroke-width="2"/>
+        <path d="M16 18H3" stroke="var(--signal)" stroke-width="2"/>
+      </svg>
+      <span class="brand-name">Claude Pool</span>
+    </a>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark ground">
+        <span class="theme-toggle-track" aria-hidden="true">
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <circle cx="8" cy="8" r="3.1"/>
+            <path d="M8 1.4v1.6M8 13v1.6M1.4 8h1.6M13 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/>
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13.4 9.6A5.8 5.8 0 0 1 6.4 2.6a5.9 5.9 0 1 0 7 7Z"/>
+          </svg>
+        </span>
+      </button>
+      <a class="btn btn--small" href="index.html">Back to the pool</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="notfound" aria-labelledby="notfound-title">
+    <div class="wrap notfound-grid">
+      <div>
+        <p class="tag">No return</p>
+        <p class="code" aria-hidden="true">Ø 404</p>
+        <h1 id="notfound-title">The ping came back empty.</h1>
+        <p>That page is not here. No account needed, no session lost. The conversation continues back home.</p>
+        <a class="btn" href="index.html">
+          Back to Claude Pool
+          <svg class="arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
+        </a>
+      </div>
+
+      <figure class="sweep">
+        <svg viewBox="0 0 460 280" role="img" aria-labelledby="sweep-title sweep-desc">
+          <title id="sweep-title">A sonar sweep that goes out and returns nothing</title>
+          <desc id="sweep-desc">A ping expands from an origin on the left toward a vertical wall on the right. It passes the wall and fades to nothing. A label reads no return.</desc>
+
+          <!-- grid -->
+          <g stroke="var(--hairline)" stroke-width="1">
+            <line x1="20" y1="40" x2="440" y2="40"/>
+            <line x1="20" y1="140" x2="440" y2="140"/>
+            <line x1="20" y1="240" x2="440" y2="240"/>
+          </g>
+
+          <!-- the wall -->
+          <path d="M300 26v228" stroke="var(--chalk)" stroke-width="1.6"/>
+          <g stroke="var(--chalk)" stroke-width="1" opacity=".4">
+            <path d="M300 40l9-9M300 80l9-9M300 120l9-9M300 160l9-9M300 200l9-9M300 240l9-9"/>
+          </g>
+
+          <!-- the expanding pulse -->
+          <g fill="none" stroke="var(--signal)" stroke-width="1.4">
+            <circle cx="60" cy="140" r="34" opacity=".85"/>
+            <circle cx="60" cy="140" r="70" opacity=".55"/>
+            <circle cx="60" cy="140" r="106" opacity=".28"/>
+            <circle cx="60" cy="140" r="142" opacity=".1"/>
+          </g>
+
+          <!-- it passes the wall and dies -->
+          <g fill="none" stroke="var(--signal)" stroke-width="1.2" opacity=".35">
+            <circle cx="60" cy="140" r="178"/>
+            <circle cx="60" cy="140" r="214"/>
+          </g>
+          <g fill="none" stroke="var(--signal)" stroke-width="1.2" opacity=".16">
+            <circle cx="60" cy="140" r="250"/>
+            <circle cx="60" cy="140" r="286"/>
+          </g>
+
+          <!-- origin -->
+          <circle cx="60" cy="140" r="4" fill="var(--signal)"/>
+
+          <!-- labels -->
+          <g font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.12em" fill="var(--chalk-faint)">
+            <text x="24" y="22">ORIGIN</text>
+            <text x="300" y="22" text-anchor="middle">WALL</text>
+            <text x="392" y="144" text-anchor="middle" fill="var(--chalk)">NO RETURN</text>
+          </g>
+
+          <!-- the depth that was never reached -->
+          <g font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.1em" fill="var(--chalk-faint)" text-anchor="middle">
+            <text x="60" y="266">Ø 404</text>
+            <text x="60" y="278" font-size="8">— M</text>
+          </g>
+        </svg>
+        <figcaption>The sweep reached the wall and returned nothing</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="mini-footer">
+  <div class="wrap">
+    <span>Claude Pool · Free · Unofficial</span>
+    <span><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></span>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
